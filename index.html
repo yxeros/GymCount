@@ -45,6 +45,7 @@
     button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     .app-shell { width: min(100%, 680px); min-height: 100vh; min-height: 100dvh; margin: 0 auto; padding: 0 20px calc(28px + var(--safe-bottom)); }
     .topbar { display: flex; align-items: center; justify-content: space-between; padding: max(19px, env(safe-area-inset-top)) 0 25px; }
+    .topbar-actions { display: flex; gap: 8px; }
     .brand { display: flex; align-items: center; gap: 11px; }
     .brand-mark { width: 36px; height: 36px; overflow: hidden; border: 1px solid var(--line-strong); border-radius: 12px; background: transparent; }
     .brand-mark img { display: block; width: 100%; height: 100%; object-fit: contain; }
@@ -162,6 +163,16 @@
     .field-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; }
     .field-grid.three { grid-template-columns: repeat(3, 1fr); }
     .field-hint { margin-top: 6px; color: #8e8e8e; font-size: 10px; }
+    .sound-options { display: grid; gap: 10px; }
+    .sound-option { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 9px; padding: 9px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+    .sound-choice { min-width: 0; min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border: 0; border-radius: 11px; padding: 7px 9px; background: transparent; color: var(--text); text-align: left; cursor: pointer; }
+    .sound-choice[aria-pressed="true"] { background: rgba(227,24,55,.1); color: var(--accent); }
+    .sound-choice-copy { min-width: 0; }
+    .sound-choice-copy strong, .sound-choice-copy span { display: block; }
+    .sound-choice-copy strong { font-size: 12px; }
+    .sound-choice-copy span { margin-top: 4px; color: var(--muted); font-size: 10px; }
+    .sound-selected { flex: none; font-size: 16px; }
+    .sound-preview { min-height: 38px !important; padding: 0 10px !important; font-size: 10px !important; }
     .form-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; padding-top: 4px; }
     .form-actions .button { min-height: 51px; }
     .delete-button { width: 100%; margin-top: 3px; color: var(--danger); }
@@ -235,16 +246,22 @@
           { id: 'push-ups', name: 'Flexões', type: 'counter', repsPerSet: 75 },
           { id: 'plank', name: 'Prancha', type: 'timer', durationSeconds: 300 }
         ],
-        counters: {}, history: [], activeSession: null
+        counters: {}, history: [], activeSession: null,
+        settings: { restSound: 'continuous' }
       });
       function loadState() {
         try {
           const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY));
-          if (parsed && Array.isArray(parsed.exercises)) return { ...defaults(), ...parsed };
+          if (parsed && Array.isArray(parsed.exercises)) {
+            const base = defaults();
+            const savedSettings = parsed.settings && typeof parsed.settings === 'object' ? parsed.settings : {};
+            return { ...base, ...parsed, settings: { ...base.settings, ...savedSettings } };
+          }
         } catch (error) { console.warn('Não foi possível recuperar os dados salvos.', error); }
         return defaults();
       }
       let state = loadState();
+      if (!['classic', 'alert', 'continuous'].includes(state.settings.restSound)) state.settings.restSound = 'continuous';
       let currentView = 'workouts';
       let currentFilter = 'all';
       let toastTimeout;
@@ -304,6 +321,7 @@
           play: '<path d="m8 5 11 7-11 7z" fill="currentColor" stroke="none"/>',
           edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L9 17l-4 1 1-4Z"/>',
           close: '<path d="m18 6-12 12M6 6l12 12"/>',
+          sound: '<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>',
           workout: '<path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/>',
           history: '<path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/>',
           check: '<path d="m5 12 4 4L19 6"/>',
@@ -319,6 +337,9 @@
         const left = session.type === 'timer' && session.endAt ? Math.max(0, Math.ceil((session.endAt-Date.now())/1000)) : session.restUntil ? Math.max(0,Math.ceil((session.restUntil-Date.now())/1000)) : null;
         return `<button class="active-banner" data-action="resume-session"><span class="active-banner-copy"><span>Treino em andamento</span><strong>${esc(exercise.name)} · ${session.type === 'series' ? 'séries' : 'timer'}</strong></span>${left !== null ? `<span class="active-banner-time">${clockText(left)}</span>` : '<span class="active-banner-time">Continuar&nbsp; →</span>'}</button>`;
       }
+      function soundButtonMarkup() {
+        return `<button class="icon-button" data-action="sound-settings" aria-label="Configurar som do descanso" title="Som do descanso">${iconSvg('sound').replace('button-icon','')}</button>`;
+      }
       function navigationMarkup() {
         return `<nav class="bottom-nav" aria-label="Navegação principal"><div class="nav-inner"><button class="nav-button ${currentView==='workouts'?'active':''}" data-action="view" data-view="workouts">${iconSvg('workout')}Treinos</button><button class="nav-button ${currentView==='activity'?'active':''}" data-action="view" data-view="activity">${iconSvg('history')}Atividade</button></div></nav>`;
       }
@@ -327,7 +348,7 @@
         const totalExercises = state.exercises.length;
         const sessionActive = Boolean(state.activeSession && !state.activeSession.completed);
         const cards = exercises.length ? exercises.map(cardMarkup).join('') : `<div class="empty-state"><div class="empty-icon">＋</div><strong>Nada por aqui ainda</strong><p>Adicione um exercício neste modo para começar.</p></div>`;
-        return `<main class="app-shell"><header class="topbar"><div class="brand"><div class="brand-mark"><img src="./icon-192.png" alt=""></div><div><div class="brand-name">GymCount</div><div class="brand-caption">sets, reps & timers</div></div></div><button class="icon-button" data-action="add" aria-label="Adicionar exercício">${iconSvg('plus').replace('button-icon','')}</button></header>${navigationMarkup()}<section class="page-heading"><div class="eyebrow">${formattedDate(new Date())}</div><h1>Seu treino,<br>seu ritmo.</h1><p class="heading-note">Um passo de cada vez. O progresso fica salvo aqui.</p></section><section class="overview"><div class="overview-top"><div><div class="overview-title">Movimento de hoje</div><div class="overview-count">${repsToday()} <span class="overview-unit">reps</span></div></div><div class="today-pill"><i class="dot"></i> hoje</div></div><div class="overview-bottom"><div class="overview-stat"><strong>${totalExercises}</strong><span>${totalExercises === 1 ? 'exercício salvo' : 'exercícios salvos'}</span></div><div class="overview-stat"><strong>${countTodaySessions()}</strong><span>${countTodaySessions() === 1 ? 'treino completo' : 'treinos completos'}</span></div></div></section>${sessionActive ? `<section style="margin-top:16px">${activeBannerMarkup()}</section>` : ''}<div class="section-head"><h2>Seus exercícios</h2><button class="text-button" data-action="add">＋ Novo</button></div><div class="filter-row" role="group" aria-label="Filtrar exercícios">${[['all','Tudo'],['series','Séries'],['counter','Contador'],['timer','Timer']].map(([key,label])=>`<button class="filter-chip ${currentFilter===key?'active':''}" data-action="filter" data-filter="${key}">${label}</button>`).join('')}</div><section class="exercise-list">${cards}</section><button class="add-card" data-action="add"><span>＋</span>Adicionar exercício</button></main>`;
+        return `<main class="app-shell"><header class="topbar"><div class="brand"><div class="brand-mark"><img src="./icon-192.png" alt=""></div><div><div class="brand-name">GymCount</div><div class="brand-caption">sets, reps & timers</div></div></div><div class="topbar-actions">${soundButtonMarkup()}<button class="icon-button" data-action="add" aria-label="Adicionar exercício">${iconSvg('plus').replace('button-icon','')}</button></div></header>${navigationMarkup()}<section class="page-heading"><div class="eyebrow">${formattedDate(new Date())}</div><h1>Seu treino,<br>seu ritmo.</h1><p class="heading-note">Um passo de cada vez. O progresso fica salvo aqui.</p></section><section class="overview"><div class="overview-top"><div><div class="overview-title">Movimento de hoje</div><div class="overview-count">${repsToday()} <span class="overview-unit">reps</span></div></div><div class="today-pill"><i class="dot"></i> hoje</div></div><div class="overview-bottom"><div class="overview-stat"><strong>${totalExercises}</strong><span>${totalExercises === 1 ? 'exercício salvo' : 'exercícios salvos'}</span></div><div class="overview-stat"><strong>${countTodaySessions()}</strong><span>${countTodaySessions() === 1 ? 'treino completo' : 'treinos completos'}</span></div></div></section>${sessionActive ? `<section style="margin-top:16px">${activeBannerMarkup()}</section>` : ''}<div class="section-head"><h2>Seus exercícios</h2><button class="text-button" data-action="add">＋ Novo</button></div><div class="filter-row" role="group" aria-label="Filtrar exercícios">${[['all','Tudo'],['series','Séries'],['counter','Contador'],['timer','Timer']].map(([key,label])=>`<button class="filter-chip ${currentFilter===key?'active':''}" data-action="filter" data-filter="${key}">${label}</button>`).join('')}</div><section class="exercise-list">${cards}</section><button class="add-card" data-action="add"><span>＋</span>Adicionar exercício</button></main>`;
       }
       function activityPage() {
         const today = todayKey();
@@ -341,7 +362,7 @@
         const workoutItems = todayHistory.map(item => `<div class="history-item"><div class="history-icon">${iconFor(item.type)}</div><div class="history-copy"><strong>${esc(item.name)}</strong><span>${new Intl.DateTimeFormat('pt-BR',{hour:'2-digit',minute:'2-digit'}).format(new Date(item.at))} · ${item.type === 'timer' ? 'timer concluído' : `${item.sets} ${item.sets === 1 ? 'série' : 'séries'}`}</span></div><div class="history-value">${item.type === 'timer' ? clockText(item.durationSeconds) : `${item.reps} reps`}<span>concluído</span></div></div>`).join('');
         const totalLogged = todayHistory.reduce((sum,item)=>sum+Number(item.reps||0),0) + counters.reduce((sum,exercise)=>sum+counterTotal(exercise),0);
         const sessions = todayHistory.length;
-        return `<main class="app-shell"><header class="topbar"><div class="brand"><div class="brand-mark"><img src="./icon-192.png" alt=""></div><div><div class="brand-name">GymCount</div><div class="brand-caption">seu progresso</div></div></div></header>${navigationMarkup()}<section class="page-heading"><div class="eyebrow">${formattedDate(new Date())}</div><h1>Atividade</h1><p class="heading-note">Cada repetição conta.</p></section><section class="history-summary"><div class="summary-tile"><strong>${totalLogged}</strong><span>repetições registradas</span></div><div class="summary-tile"><strong>${sessions}</strong><span>${sessions === 1 ? 'treino concluído' : 'treinos concluídos'}</span></div></section><div class="section-head"><h2>Contadores de hoje</h2></div><section class="history-list">${counterItems || `<div class="empty-state"><div class="empty-icon">＋</div><strong>Nenhuma série registrada</strong><p>Use o botão de contador nos seus exercícios ao longo do dia.</p></div>`}</section><div class="section-head"><h2>Treinos concluídos</h2></div><section class="history-list">${workoutItems || `<div class="empty-state"><div class="empty-icon">◷</div><strong>Seu próximo treino começa aqui</strong><p>Quando concluir um treino ou timer, ele aparece neste histórico.</p></div>`}</section></main>`;
+        return `<main class="app-shell"><header class="topbar"><div class="brand"><div class="brand-mark"><img src="./icon-192.png" alt=""></div><div><div class="brand-name">GymCount</div><div class="brand-caption">seu progresso</div></div></div>${soundButtonMarkup()}</header>${navigationMarkup()}<section class="page-heading"><div class="eyebrow">${formattedDate(new Date())}</div><h1>Atividade</h1><p class="heading-note">Cada repetição conta.</p></section><section class="history-summary"><div class="summary-tile"><strong>${totalLogged}</strong><span>repetições registradas</span></div><div class="summary-tile"><strong>${sessions}</strong><span>${sessions === 1 ? 'treino concluído' : 'treinos concluídos'}</span></div></section><div class="section-head"><h2>Contadores de hoje</h2></div><section class="history-list">${counterItems || `<div class="empty-state"><div class="empty-icon">＋</div><strong>Nenhuma série registrada</strong><p>Use o botão de contador nos seus exercícios ao longo do dia.</p></div>`}</section><div class="section-head"><h2>Treinos concluídos</h2></div><section class="history-list">${workoutItems || `<div class="empty-state"><div class="empty-icon">◷</div><strong>Seu próximo treino começa aqui</strong><p>Quando concluir um treino ou timer, ele aparece neste histórico.</p></div>`}</section></main>`;
       }
       function render() {
         app.innerHTML = currentView === 'workouts' ? workoutPage() : activityPage();
@@ -363,6 +384,15 @@
         modalRoot.innerHTML = editorMarkup(exercise);
         document.getElementById('exercise-name')?.focus({ preventScroll: true });
       }
+      function soundSettingsMarkup() {
+        const options = [
+          ['classic', 'Clássico', 'Dois toques curtos · suave'],
+          ['alert', 'Alerta forte', 'Quatro toques mais altos · cerca de 1,4 s'],
+          ['continuous', 'Contínuo', 'Sequência longa e encorpada · cerca de 2,8 s']
+        ];
+        return `<section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sound-title"><div class="sheet-grab"></div><header class="sheet-header"><div><div class="eyebrow">Fim do descanso</div><h2 id="sound-title">Escolha um som</h2><p>Toque em “Ouvir” para testar uma opção.</p></div><button class="icon-button sheet-close" data-action="close-modal" aria-label="Fechar">${iconSvg('close').replace('button-icon','')}</button></header><div class="sound-options">${options.map(([id, name, description]) => `<div class="sound-option"><button class="sound-choice" data-action="sound-select" data-sound="${id}" aria-pressed="${state.settings.restSound===id}"><span class="sound-choice-copy"><strong>${name}</strong><span>${description}</span></span><span class="sound-selected" aria-hidden="true">${state.settings.restSound===id ? '✓' : ''}</span></button><button class="button sound-preview" data-action="sound-preview" data-sound="${id}">Ouvir</button></div>`).join('')}</div><p class="field-hint">O volume final também depende do volume do aparelho.</p></section>`;
+      }
+      function openSoundSettings() { modalRoot.innerHTML = soundSettingsMarkup(); }
       function closeModal() { modalRoot.innerHTML = ''; }
       function startSession(id) {
         const exercise = getExercise(id);
@@ -441,21 +471,30 @@
         }
         save(); renderSession(); updateTimerWakeLock();
       }
-      function playChime() {
+      function playChime(soundId = 'classic') {
         try {
           const Ctx = window.AudioContext || window.webkitAudioContext;
           if (!Ctx) return;
           const ctx = audioContext || (audioContext = new Ctx());
           if (ctx.state === 'suspended') ctx.resume().catch(()=>{});
-          [660, 880].forEach((frequency,index) => {
+          const sounds = {
+            classic: { wave: 'sine', volume: .18, notes: [[660, 0, .28], [880, .2, .36]] },
+            alert: { wave: 'triangle', volume: .3, notes: [[660, 0, .3], [880, .34, .3], [1040, .68, .3], [880, 1.02, .34]] },
+            continuous: { wave: 'triangle', volume: .32, notes: [[740, 0, .62], [880, .64, .62], [740, 1.28, .62], [988, 1.92, .78]] }
+          };
+          const sound = sounds[soundId] || sounds.classic;
+          sound.notes.forEach(([frequency, offset, duration]) => {
+            const start = ctx.currentTime + offset;
+            const end = start + duration;
             const oscillator = ctx.createOscillator();
             const gain = ctx.createGain();
-            oscillator.type = 'sine'; oscillator.frequency.value = frequency;
-            gain.gain.setValueAtTime(0.0001, ctx.currentTime + index*.18);
-            gain.gain.exponentialRampToValueAtTime(.13, ctx.currentTime + index*.18 + .025);
-            gain.gain.exponentialRampToValueAtTime(.0001, ctx.currentTime + index*.18 + .3);
+            oscillator.type = sound.wave; oscillator.frequency.value = frequency;
+            gain.gain.setValueAtTime(0.0001, start);
+            gain.gain.exponentialRampToValueAtTime(sound.volume, start + .025);
+            gain.gain.setValueAtTime(sound.volume, end - .055);
+            gain.gain.exponentialRampToValueAtTime(.0001, end);
             oscillator.connect(gain); gain.connect(ctx.destination);
-            oscillator.start(ctx.currentTime + index*.18); oscillator.stop(ctx.currentTime + index*.18 + .32);
+            oscillator.start(start); oscillator.stop(end);
           });
         } catch (error) { /* Áudio pode estar bloqueado até uma interação do usuário. */ }
       }
@@ -510,6 +549,13 @@
       function action(action, target) {
         const id = target.dataset.id;
         switch (action) {
+          case 'sound-settings': openSoundSettings(); break;
+          case 'sound-select':
+            if (['classic', 'alert', 'continuous'].includes(target.dataset.sound)) {
+              state.settings.restSound = target.dataset.sound; save(); modalRoot.innerHTML = soundSettingsMarkup();
+            }
+            break;
+          case 'sound-preview': playChime(target.dataset.sound); break;
           case 'add': openEditor(); break;
           case 'edit': openEditor(id); break;
           case 'close-modal': closeModal(); break;
@@ -595,7 +641,7 @@
           const left = Math.max(0, Math.ceil((session.restUntil-Date.now())/1000));
           document.querySelectorAll('[data-rest-clock]').forEach(el=>el.textContent=clockText(left));
           if (left <= 0) {
-            session.restUntil=null; session.restRemaining=0; session.restDone=true; save(); playChime(); vibrate(); updateTimerWakeLock();
+            session.restUntil=null; session.restRemaining=0; session.restDone=true; save(); playChime(state.settings.restSound); vibrate(); updateTimerWakeLock();
             if (session.visible) renderSession();
             toast('Descanso finalizado.');
           }
