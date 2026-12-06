@@ -83,7 +83,7 @@
     .exercise-art::before, .exercise-art::after { content: ""; position: absolute; border: 1px solid rgba(255,255,255,.12); border-radius: 50%; transform: rotate(-28deg); }
     .exercise-art::before { width: 190px; height: 76px; right: -21px; top: 16px; }
     .exercise-art::after { width: 146px; height: 56px; right: 3px; top: 26px; }
-    .exercise-glyph { position: absolute; right: 30px; top: 23px; display: grid; place-items: center; width: 68px; height: 68px; border: 1px solid rgba(255,255,255,.24); border-radius: 22px; color: var(--accent); font-size: 31px; font-weight: 600; transform: rotate(5deg); }
+    .exercise-glyph { position: absolute; right: 30px; top: 23px; display: grid; place-items: center; width: 68px; height: 68px; border: 1px solid rgba(255,255,255,.16); border-radius: 22px; color: var(--accent); }
     .art-content { position: relative; z-index: 1; min-width: 0; }
     .type-tag { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); font-size: 9px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
     .exercise-title { margin: 6px 0 0; overflow: hidden; color: var(--text); font-size: 22px; font-weight: 750; letter-spacing: -.05em; text-overflow: ellipsis; white-space: nowrap; }
@@ -153,7 +153,7 @@
     .field-label { display: block; margin-bottom: 8px; color: var(--muted); font-size: 10px; font-weight: 780; letter-spacing: .12em; text-transform: uppercase; }
     .text-input, .number-input { width: 100%; min-height: 50px; border: 1px solid var(--line-strong); border-radius: 14px; padding: 0 14px; background: #0e0e0e; color: var(--text); font-size: 14px; }
     .number-input { text-align: center; font-size: 18px; font-weight: 750; }
-    .mode-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .mode-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
     .mode-option { position: relative; }
     .mode-option input { position: absolute; opacity: 0; pointer-events: none; }
     .mode-option label { min-height: 72px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--muted); font-size: 10px; font-weight: 700; text-align: center; cursor: pointer; }
@@ -174,11 +174,49 @@
     .sound-selected { flex: none; font-size: 16px; }
     .sound-preview { min-height: 38px !important; padding: 0 10px !important; font-size: 10px !important; }
     .tracker-stack { display: grid; gap: 13px; margin-top: 18px; }
+    .home-dashboard { display: grid; gap: 10px; margin: 17px 0 24px; }
+    .home-water { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 14px; padding: 15px; border: 1px solid rgba(73,170,235,.27); border-radius: 19px; background: linear-gradient(115deg,rgba(21,92,148,.2),#141414 70%); }
+    .home-water-copy strong { display: block; color: #eaf7ff; font-size: 14px; }
+    .home-water-copy span { display: block; margin-top: 4px; color: #91b7d0; font-size: 10px; }
+    .home-water-glass { position: relative; width: 37px; height: 49px; overflow: hidden; border: 2px solid #72bce8; border-top: 0; border-radius: 3px 3px 10px 10px; background: rgba(70,160,215,.08); }
+    .home-water-glass i { position: absolute; right: 0; bottom: 0; left: 0; border-radius: 0 0 7px 7px; background: linear-gradient(#68c4f6,#1688ca); transition: height .65s cubic-bezier(.2,.8,.2,1); }
+    .home-streaks { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+    .home-streak { display: flex; align-items: center; gap: 11px; min-width: 0; padding: 14px; border: 1px solid var(--line); border-radius: 17px; background: var(--surface); }
+    .home-streak-icon { display: grid; flex: none; place-items: center; width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 13px; color: var(--accent); }
+    .home-streak-icon svg { width: 20px; height: 20px; }
+    .home-streak strong { display:block; font-size:20px; }
+    .home-streak span { display:block; margin-top:2px; color:var(--muted); font-size:9px; }
+    .home-streak-content { min-width:0; flex:1; }
+    .home-streak-actions { display:flex; gap:5px; margin-top:6px; }
+    .home-streak-actions button { min-height:26px; border:0; padding:0 2px; background:transparent; color:var(--accent); font-size:9px; font-weight:700; cursor:pointer; }
+    .schedule-panel { margin: 17px 0 20px; padding: 17px; border: 1px solid var(--line); border-radius: 20px; background: linear-gradient(145deg,#191919,#111); }
+    .schedule-list { display:grid; gap:8px; margin-top:12px; }
+    .schedule-item { display:grid; grid-template-columns:40px minmax(0,1fr); align-items:center; gap:10px; padding:10px; border:1px solid var(--line); border-radius:14px; background:#101010; }
+    .schedule-item-icon { display:grid; place-items:center; width:38px; height:38px; color:var(--accent); }
+    .schedule-item-icon svg { width:26px; height:26px; }
+    .schedule-item-copy strong { display:block; font-size:12px; }
+    .schedule-item-copy span { display:block; margin-top:4px; color:var(--muted); font-size:9px; }
+    .schedule-item-actions { display:flex; gap:7px; margin-top:9px; }
+    .schedule-item-actions .button { min-height:34px; padding:0 9px; font-size:9px; }
+    .weekday-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:5px; }
+    .weekday-option { position:relative; }
+    .weekday-option input { position:absolute; opacity:0; }
+    .weekday-option label { display:grid; place-items:center; min-height:38px; border:1px solid var(--line); border-radius:10px; color:var(--muted); font-size:10px; font-weight:700; cursor:pointer; }
+    .weekday-option input:checked + label { border-color:var(--accent); background:rgba(227,24,55,.12); color:var(--accent); }
+    .weekday-option input:focus-visible + label { outline:2px solid var(--accent); outline-offset:2px; }
+    .creatine-range { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; margin:12px 0; }
+    .creatine-range label { display:block; margin-bottom:5px; color:var(--muted); font-size:9px; }
+    .creatine-range input { width:100%; min-height:38px; border:1px solid var(--line-strong); border-radius:10px; padding:0 7px; background:#0e0e0e; color:var(--text); font-size:10px; }
+    .exercise-glyph svg { width:36px; height:36px; }
+    .manual-log-icon { display:grid; place-items:center; width:30px; height:30px; color:var(--accent); }
+    .manual-log-icon svg { width:22px; height:22px; }
     .tracker-card { overflow: hidden; padding: 17px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); }
     .tracker-card h2 { margin: 0; font-size: 15px; }
     .tracker-card p { color: var(--muted); font-size: 11px; line-height: 1.5; }
     .tracker-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
     .tracker-kicker { margin-bottom: 5px; color: var(--muted); font-size: 9px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+    .tracker-icon { display:grid; place-items:center; color:var(--accent); }
+    .tracker-icon svg { width:22px; height:22px; }
     .water-card { border-color: rgba(51,153,255,.32); background: linear-gradient(145deg, rgba(21,86,142,.22), var(--surface) 72%); }
     .water-meter { display: flex; align-items: center; justify-content: center; gap: 17px; margin: 14px 0; }
     .water-glass { position: relative; width: 62px; height: 100px; overflow: hidden; border: 3px solid #70c7ff; border-top: 0; border-radius: 5px 5px 17px 17px; background: rgba(89,190,255,.07); transform: perspective(100px) rotateX(-4deg); }
@@ -267,6 +305,9 @@
       .set-row { grid-template-columns: 34px minmax(55px,.85fr) minmax(114px,1.6fr); gap: 7px; padding: 8px; }
       .set-check { font-size: 10px; gap: 5px; }
       .filter-row { margin-right: -15px; margin-left: -15px; padding-right: 15px; padding-left: 15px; }
+      .home-streaks { grid-template-columns: 1fr; }
+      .creatine-range { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .creatine-range > div:last-child { grid-column: 1 / -1; }
     }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
   </style>
@@ -292,7 +333,7 @@
         ],
         counters: {}, history: [], activeSession: null,
         waterLog: {}, creatineLog: {}, manualLogs: [],
-        settings: { restSound: 'continuous', waterGoal: null }
+        settings: { restSound: 'continuous', waterGoal: null, waterGoalCustom: false }
       });
       function loadState() {
         try {
@@ -309,6 +350,7 @@
       if (!['classic', 'alert', 'continuous'].includes(state.settings.restSound)) state.settings.restSound = 'continuous';
       state.waterLog ||= {}; state.creatineLog ||= {}; state.manualLogs ||= [];
       if (!Number.isFinite(Number(state.settings.waterGoal)) || Number(state.settings.waterGoal) < 250) state.settings.waterGoal = null;
+      if (!state.settings.waterGoalCustom && Number(state.settings.waterGoal) === 2000) state.settings.waterGoal = null;
       let currentView = 'workouts';
       let currentFilter = 'all';
       let creatineCalendarMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
@@ -326,7 +368,7 @@
       };
       const durationText = (seconds) => seconds < 60 ? `${seconds}s` : `${Math.floor(seconds/60)} min${seconds%60 ? ` ${seconds%60}s` : ''}`;
       const iconFor = (type) => type === 'counter' ? '＋' : type === 'timer' ? '◷' : '↗';
-      const typeName = (type) => type === 'counter' ? 'Contador diário' : type === 'timer' ? 'Timer' : 'Séries e reps';
+      const typeName = (type) => type === 'counter' ? 'Contador diário' : type === 'timer' ? 'Timer' : type === 'manual' ? 'Registro livre' : 'Séries e reps';
       const formattedDate = (date) => new Intl.DateTimeFormat('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }).format(date);
       function toast(message) {
         const el = document.getElementById('toast');
@@ -345,28 +387,46 @@
         let total = 0;
         for (const exercise of state.exercises.filter(item => item.type === 'counter')) total += counterTotal(exercise);
         total += state.history.filter(item => item.date === todayKey()).reduce((sum, item) => sum + Number(item.reps || 0), 0);
+        total += state.manualLogs.filter(item => item.date === todayKey() && item.unit === 'reps').reduce((sum,item)=>sum+Number(item.value||0),0);
         return total;
       }
       const quickExercises = [
-        ['push-normal','Flexão normal','💪','reps'], ['push-fist','Flexão no punho cerrado','👊','reps'],
-        ['push-diamond','Flexão diamante','🔻','reps'], ['push-explosive','Flexão explosiva','⚡','reps'],
-        ['pull-up','Barra fixa','🏋️','reps'], ['plank','Prancha','🧘','s'],
-        ['abs','Abdominais','🔥','reps'], ['calf','Elevação de panturrilhas','🦵','reps'],
-        ['squat','Agachamentos','🦿','reps'], ['run','Corrida','🏃','km']
+        ['push-normal','Flexão normal','reps'], ['push-fist','Flexão no punho cerrado','reps'],
+        ['push-diamond','Flexão diamante','reps'], ['push-explosive','Flexão explosiva','reps'],
+        ['pull-up','Barra fixa','reps'], ['plank','Prancha','s'], ['abs','Abdominais','reps'],
+        ['calf','Elevação de panturrilhas','reps'], ['squat','Agachamentos','reps'], ['run','Corrida','km']
       ];
       function exerciseIcon(name) {
         const text = String(name || '').toLocaleLowerCase('pt-BR');
-        if (text.includes('corrida') || text.includes('run')) return '🏃';
-        if (text.includes('panturrilha')) return '🦵';
-        if (text.includes('agach')) return '🦿';
-        if (text.includes('prancha')) return '🧘';
-        if (text.includes('abdom')) return '🔥';
-        if (text.includes('barra')) return '🏋️';
-        if (text.includes('flex') && text.includes('diam')) return '🔻';
-        if (text.includes('flex') && text.includes('expl')) return '⚡';
-        if (text.includes('flex') && text.includes('punho')) return '👊';
-        if (text.includes('flex')) return '💪';
-        return iconFor('series');
+        let path = '<circle cx="12" cy="6" r="2"/><path d="M5 20h14M8 17l4-5 4 5"/>';
+        if (text.includes('corrida') || text.includes('run')) path = '<circle cx="15" cy="5" r="2"/><path d="m12 9-3 4 4 2 2 5M12 10l5 2 3-2M9 13l-4 5"/>';
+        else if (text.includes('panturrilha')) path = '<path d="M7 4h4v7l2 2v7H6v-5l2-4zM17 4h-4v7l-2 2v7h7v-5l-2-4z"/>';
+        else if (text.includes('agach')) path = '<circle cx="12" cy="4.5" r="2"/><path d="m10 8-2 5 3 2-2 5M14 8l2 5-3 2 2 5M8 13l-3 2M16 13l3 2"/>';
+        else if (text.includes('prancha')) path = '<circle cx="6" cy="13" r="2"/><path d="m8 13 5-3 4 2 3 3M5 16l-1 3M10 15l-1 4M18 15l2 4M3 20h18"/>';
+        else if (text.includes('abdom')) path = '<circle cx="8" cy="7" r="2"/><path d="m10 8 5 1 3 4-3 2-3-3-4 2M8 12l-2 5M15 14l2 5M4 20h16"/>';
+        else if (text.includes('barra')) path = '<path d="M4 5h16M7 5v3m10-3v3M9 8h6l-1 4 3 4-2 1-3-3-3 4-2-1 3-5z"/>';
+        else if (text.includes('flex')) {
+          path = '<circle cx="17" cy="7" r="2"/><path d="m15 9-5 2-3 4 2 2 4-3 4 2 2 4M6 20h14M7 15l-2 5"/>';
+          if (text.includes('diam')) path += '<path d="m9 16 3-2 3 2"/>';
+          else if (text.includes('expl')) path += '<path d="m5 8-2-2m4 0L6 3m-3 8H1"/>';
+          else if (text.includes('punho')) path += '<circle cx="5" cy="16" r="1.5"/>';
+        }
+        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`;
+      }
+      function homeDashboardMarkup() {
+        const water = Number(state.waterLog[todayKey()] || 0);
+        const goal = Number(state.settings.waterGoal || 0);
+        const percent = goal ? Math.min(100, Math.round(water / goal * 100)) : 0;
+        const creatineDays = new Set(Object.entries(state.creatineLog).filter(([,items])=>items?.length).map(([day])=>day));
+        const gramsToday = (state.creatineLog[todayKey()] || []).reduce((sum,item)=>sum+Number(item.grams||0),0);
+        return `<section class="home-dashboard" aria-label="Resumo diário"><div class="home-water"><div class="home-water-glass" role="img" aria-label="Água ${percent}% da meta"><i style="height:${percent}%"></i></div><div class="home-water-copy"><strong>Água · ${(water/1000).toFixed(2).replace('.',',')} L</strong><span>${goal ? `${percent}% da sua meta de ${goal} ml` : 'Meta pessoal não definida'}</span></div><button class="icon-button water-control" data-action="water-add" data-ml="250" aria-label="Adicionar 250 ml de água">${iconSvg('plus').replace('button-icon','')}</button></div><div class="home-streaks"><div class="home-streak"><div class="home-streak-icon">${iconSvg('activity')}</div><div class="home-streak-content"><strong>${streakCount(workoutDays(),true)}</strong><span>dias ativos · domingo livre</span></div></div><div class="home-streak"><div class="home-streak-icon">${iconSvg('creatine')}</div><div class="home-streak-content"><strong>${streakCount(creatineDays)}</strong><span>${gramsToday} g anotados hoje</span><div class="home-streak-actions"><button data-action="open-creatine">Abrir diário de creatina →</button></div></div></div></div></section>`;
+      }
+      function scheduledTodayMarkup() {
+        const today = new Date().getDay();
+        const scheduled = state.exercises.filter(exercise => Array.isArray(exercise.daysOfWeek) && exercise.daysOfWeek.includes(today));
+        const content = scheduled.map(exercise => `<article class="schedule-item"><div class="schedule-item-icon">${exerciseIcon(exercise.name)}</div><div class="schedule-item-copy"><strong>${esc(exercise.name)}</strong><span>${typeName(exercise.type)} · programado para hoje</span><div class="schedule-item-actions">${exercise.type==='manual' ? `<button class="button primary" data-action="quick-log-preset" data-id="${esc(exercise.id)}">Adicionar registro</button>` : `<button class="button primary" data-action="tool-start" data-id="${esc(exercise.id)}">Abrir ferramenta</button><button class="button" data-action="quick-log-preset" data-id="${esc(exercise.id)}">Adicionar registro</button>`}</div></div></article>`).join('');
+        const setup = scheduled.length ? '' : `<p class="field-hint">Ainda sem exercícios programados para hoje. Edite um exercício e escolha os dias da semana.</p><button class="button" style="margin-top:10px" data-action="add-presets">Adicionar meus exerc&#237;cios &#224; lista</button><div class="schedule-list">${state.exercises.map(exercise=>`<button class="button" style="justify-content:flex-start" data-action="edit" data-id="${esc(exercise.id)}">${exerciseIcon(exercise.name)} <span style="margin-left:8px">Definir dias · ${esc(exercise.name)}</span></button>`).join('')}</div>`;
+        return `<section class="schedule-panel"><div class="tracker-kicker">Agenda de hoje</div><h2 style="margin:0;font-size:16px">${scheduled.length ? 'Seu plano de treino' : 'Monte sua rotina'}</h2>${scheduled.length ? `<div class="schedule-list">${content}</div>` : setup}</section>`;
       }
       function dateKey(date) { return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`; }
       function workoutDays() {
@@ -391,7 +451,7 @@
         const total = Number(state.waterLog[todayKey()] || 0);
         const goal = Number(state.settings.waterGoal || 0);
         const percent = goal ? Math.min(100, Math.round(total / goal * 100)) : 0;
-        return `<section class="tracker-card water-card"><div class="tracker-head"><div><div class="tracker-kicker">Hidratação de hoje</div><h2>Água</h2></div><span aria-hidden="true" style="font-size:22px">💧</span></div><div class="water-meter"><div class="water-glass" role="img" aria-label="Copo ${percent}% preenchido"><div class="water-liquid" style="height:${percent}%"></div></div><div class="water-total">${(total/1000).toFixed(2).replace('.',',')} L<small>${goal ? `de ${goal} ml · ${percent}% da meta` : 'defina uma meta pessoal'}</small></div></div><div class="tracker-controls"><button class="button water-control" data-action="water-add" data-ml="250">＋ 250 ml</button><button class="button water-control" data-action="water-add" data-ml="500">＋ 500 ml</button><button class="button" data-action="water-undo">− 250 ml</button></div><div class="tracker-controls" style="margin-top:10px;align-items:center"><label class="field-hint" for="water-goal-input">Meta pessoal (ml)</label><input id="water-goal-input" class="tracker-input" type="number" min="250" max="10000" step="250" placeholder="ml" value="${goal || ''}"><button class="button small" data-action="water-save-goal">Salvar</button></div><p class="field-hint">A necessidade de líquidos varia com idade, atividade e clima; ajuste sua meta com um responsável ou profissional de saúde.</p></section>`;
+        return `<section class="tracker-card water-card"><div class="tracker-head"><div><div class="tracker-kicker">Hidratação de hoje</div><h2>Água</h2></div><span class="tracker-icon">${iconSvg('water')}</span></div><div class="water-meter"><div class="water-glass" role="img" aria-label="Copo ${percent}% preenchido"><div class="water-liquid" style="height:${percent}%"></div></div><div class="water-total">${(total/1000).toFixed(2).replace('.',',')} L<small>${goal ? `de ${goal} ml · ${percent}% da meta` : 'defina uma meta pessoal'}</small></div></div><div class="tracker-controls"><button class="button water-control" data-action="water-add" data-ml="250">＋ 250 ml</button><button class="button water-control" data-action="water-add" data-ml="500">＋ 500 ml</button><button class="button" data-action="water-undo">− 250 ml</button></div><div class="tracker-controls" style="margin-top:10px;align-items:center"><label class="field-hint" for="water-goal-input">Meta pessoal (ml)</label><input id="water-goal-input" class="tracker-input" type="number" min="250" max="10000" step="250" placeholder="ml" value="${goal || ''}"><button class="button small" data-action="water-save-goal">Salvar</button></div><p class="field-hint">A necessidade de líquidos varia com idade, atividade e clima; ajuste sua meta com um responsável ou profissional de saúde.</p></section>`;
       }
       function creatineTrackerMarkup() {
         const today = todayKey();
@@ -408,13 +468,15 @@
         }).join('');
         const month = new Intl.DateTimeFormat('pt-BR',{month:'long',year:'numeric'}).format(first);
         const takenDays = new Set(Object.entries(state.creatineLog).filter(([,items])=>items?.length).map(([date])=>date));
-        return `<section class="tracker-card"><div class="tracker-head"><div><div class="tracker-kicker">Diário pessoal</div><h2>Creatina</h2></div><span aria-hidden="true" style="font-size:22px">🧪</span></div><div class="streak-row"><div class="streak-tile"><strong>${entries.length}</strong><span>registros hoje · ${grams} g anotados</span></div><div class="streak-tile"><strong>${streakCount(takenDays)}</strong><span>dias seguidos com registro</span></div></div><div class="tracker-controls" style="margin-top:12px;align-items:center"><label class="field-hint" for="creatine-count">Registros de 3 g</label><input id="creatine-count" class="tracker-input" type="number" min="1" max="20" step="1" value="1"><button class="button primary" data-action="creatine-add">Adicionar</button><button class="button" data-action="creatine-undo" ${entries.length?'':'disabled'}>Desfazer último</button></div><div class="calendar-nav"><button data-action="calendar-prev" aria-label="Mês anterior">‹</button><strong>${month}</strong><button data-action="calendar-next" aria-label="Próximo mês">›</button></div><div class="creatine-calendar" aria-label="Calendário de registros">${calendar}</div><p class="tracker-note">Este diário não mede creatina no sangue nem saturação muscular; isso não pode ser calculado pelas doses anotadas. A AAP recomenda que adolescentes não usem suplementos esportivos sem avaliação profissional. Em estudos com adultos, mudanças nos estoques musculares foram observadas em cerca de 1–4 semanas, conforme o protocolo; isso não é uma recomendação para adolescentes.</p><p class="field-hint">Leia: <a href="https://www.healthychildren.org/English/tips-tools/ask-the-pediatrician/Pages/my-15-year-old-wants-to-take-creatine-for-sports-performance-Is-creatine-safe-for-teen-athletes.aspx" target="_blank" rel="noopener">AAP sobre creatina para adolescentes</a> · <a href="https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/" target="_blank" rel="noopener">NIH ODS: evidências e limites</a>.</p></section>`;
+        return `<section id="creatine-tracker" class="tracker-card"><div class="tracker-head"><div><div class="tracker-kicker">Diário pessoal</div><h2>Creatina</h2></div><span class="tracker-icon">${iconSvg('creatine')}</span></div><div class="streak-row"><div class="streak-tile"><strong>${entries.length}</strong><span>registros hoje · ${grams} g anotados</span></div><div class="streak-tile"><strong>${streakCount(takenDays)}</strong><span>dias seguidos com registro</span></div></div><div class="creatine-range"><div><label for="creatine-from">De</label><input id="creatine-from" type="date" value="${today}"></div><div><label for="creatine-to">Até</label><input id="creatine-to" type="date" value="${today}"></div><div><label for="creatine-count">Registros/dia (3 g)</label><input id="creatine-count" type="number" min="1" max="20" step="1" value="1"></div></div><div class="tracker-controls"><button class="button primary" data-action="creatine-add-range">Adicionar intervalo</button><button class="button" data-action="creatine-undo" ${entries.length?'':'disabled'}>Desfazer registro de hoje</button></div><div class="calendar-nav"><button data-action="calendar-prev" aria-label="Mês anterior">‹</button><strong>${month}</strong><button data-action="calendar-next" aria-label="Próximo mês">›</button></div><div class="creatine-calendar" aria-label="Calendário de registros">${calendar}</div><p class="tracker-note">Este diário não mede creatina no sangue nem saturação muscular; isso não pode ser calculado pelas doses anotadas. A AAP recomenda que adolescentes não usem suplementos esportivos sem avaliação profissional. Em estudos com adultos, mudanças nos estoques musculares foram observadas em cerca de 1–4 semanas, conforme o protocolo; isso não é uma recomendação para adolescentes.</p><p class="field-hint">Leia: <a href="https://www.healthychildren.org/English/tips-tools/ask-the-pediatrician/Pages/my-15-year-old-wants-to-take-creatine-for-sports-performance-Is-creatine-safe-for-teen-athletes.aspx" target="_blank" rel="noopener">AAP sobre creatina para adolescentes</a> · <a href="https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/" target="_blank" rel="noopener">NIH ODS: evidências e limites</a>.</p></section>`;
       }
       function quickLogMarkup() {
-        const options = quickExercises.map(([id,name,emoji,unit])=>`<option value="${id}" data-unit="${unit}">${emoji} ${name}</option>`).join('');
-        const todayLogs = state.manualLogs.filter(item=>item.date===todayKey()).sort((a,b)=>b.at-a.at);
-        const items = todayLogs.map(item=>{const ex=quickExercises.find(([id])=>id===item.exercise);return `<div class="manual-log-item"><span class="manual-log-icon">${ex?.[2] || '🏃'}</span><div><strong>${esc(ex?.[1] || item.exercise)}</strong><span>${item.value} ${item.unit} · ${new Intl.DateTimeFormat('pt-BR',{hour:'2-digit',minute:'2-digit'}).format(new Date(item.at))}</span></div></div>`;}).join('');
-        return `<section class="tracker-card"><div class="tracker-head"><div><div class="tracker-kicker">Registro rápido</div><h2>Outros exercícios</h2></div><span aria-hidden="true" style="font-size:22px">📈</span></div><p>Anote a atividade mesmo sem iniciar um timer ou sessão.</p><div class="quick-log"><select id="quick-exercise">${options}</select><input id="quick-value" class="tracker-input" type="number" min="0.1" step="any" value="10" aria-label="Quantidade"><button class="button primary" data-action="quick-log-add">Registrar</button></div><div class="manual-log-list">${items || '<p class="field-hint">Nenhum registro manual hoje.</p>'}</div></section>`;
+        const optionList = [...quickExercises];
+        state.exercises.forEach(exercise=>{ if (!optionList.some(([id])=>id===exercise.id)) optionList.push([exercise.id,exercise.name,exercise.type==='timer'?'s':'reps']); });
+        const options = optionList.map(([id,name,unit])=>`<option value="${esc(id)}" data-unit="${unit}">${esc(name)}</option>`).join('');
+        const todayLogs = state.manualLogs.slice().sort((a,b)=>b.at-a.at).slice(0,10);
+        const items = todayLogs.map(item=>{const ex=quickExercises.find(([id])=>id===item.exercise);const saved=state.exercises.find(exercise=>exercise.id===item.exercise);const name=ex?.[1]||saved?.name||item.exercise;return `<div class="manual-log-item"><span class="manual-log-icon">${exerciseIcon(name)}</span><div><strong>${esc(name)}</strong><span>${item.value} ${item.unit} · ${item.date===todayKey()?'hoje':new Intl.DateTimeFormat('pt-BR',{day:'numeric',month:'short'}).format(new Date(`${item.date}T12:00:00`))} · ${new Intl.DateTimeFormat('pt-BR',{hour:'2-digit',minute:'2-digit'}).format(new Date(item.at))}</span></div></div>`;}).join('');
+        return `<section class="tracker-card"><div class="tracker-head"><div><div class="tracker-kicker">Registro rápido</div><h2>Sem timer</h2></div></div><p>Anote o que fez mesmo sem iniciar uma sessão.</p><div class="quick-log"><select id="quick-exercise">${options}</select><input id="quick-value" class="tracker-input" type="number" min="0.1" step="any" value="10" aria-label="Quantidade"><button class="button primary" data-action="quick-log-add">Registrar</button></div><div class="manual-log-list">${items || '<p class="field-hint">Nenhum registro manual hoje.</p>'}</div></section>`;
       }
       function analysisMarkup() {
         const days = workoutDays();
@@ -428,7 +490,7 @@
         const frequent = [...counts.entries()].sort((a,b)=>b[1]-a[1])[0];
         const comparison = weekly>previous ? `mais ${weekly-previous} dia(s)` : weekly<previous ? `${previous-weekly} dia(s) a menos` : 'o mesmo número de dias';
         const insight = `Você registrou atividade em ${weekly} dia(s) nos últimos 7 dias (${comparison} que nos 7 dias anteriores).${frequent ? ` Exercício manual mais registrado: ${frequent[0]} (${frequent[1]} registros).` : ' Registre atividades para comparar tendências por exercício.'}`;
-        return `<section class="tracker-card"><div class="tracker-kicker">Resumo, sem prescrição</div><h2>Seu ritmo</h2><div class="streak-row"><div class="streak-tile"><strong>${streakCount(days,true)} 🔥</strong><span>dias ativos seguidos (domingo livre)</span></div><div class="streak-tile"><strong>${weekly}/7</strong><span>dias com atividade nesta semana</span></div></div><p class="analysis-note" style="margin-top:12px">${insight} Use estes dados para observar consistência, não como avaliação médica ou garantia de melhora. Aumente o treino gradualmente e peça orientação a um responsável ou treinador.</p></section>`;
+        return `<section class="tracker-card"><div class="tracker-kicker">Resumo, sem prescrição</div><h2>Seu ritmo</h2><div class="streak-row"><div class="streak-tile"><strong>${streakCount(days,true)}</strong><span>dias ativos seguidos (domingo livre)</span></div><div class="streak-tile"><strong>${weekly}/7</strong><span>dias com atividade nesta semana</span></div></div><p class="analysis-note" style="margin-top:12px">${insight} Use estes dados para observar consistência, não como avaliação médica ou garantia de melhora. Aumente o treino gradualmente e peça orientação a um responsável ou treinador.</p></section>`;
       }
       function cardMarkup(exercise) {
         const type = exercise.type;
@@ -440,6 +502,8 @@
           const sets = entries.length;
           const total = counterTotal(exercise);
           details = `<div class="count-display"><strong>${sets}</strong><span> ${sets === 1 ? 'série' : 'séries'} hoje · ${total} reps</span></div><div class="counter-actions"><button class="button primary" data-action="counter-add" data-id="${esc(exercise.id)}">＋ Registrar +${exercise.repsPerSet}</button><button class="button small" data-action="counter-undo" data-id="${esc(exercise.id)}" ${sets ? '' : 'disabled aria-disabled="true"'}>Desfazer</button></div>`;
+        } else if (type === 'manual') {
+          details = `<div class="field-hint">Registro sem timer · segue seu plano da semana.</div><div class="card-actions"><button class="button primary full" data-action="quick-log-preset" data-id="${esc(exercise.id)}">＋ Adicionar registro</button></div>`;
         } else {
           const running = state.activeSession?.exerciseId === exercise.id && state.activeSession.type === 'timer' && state.activeSession.endAt;
           const left = running ? Math.max(0, Math.ceil((state.activeSession.endAt - Date.now()) / 1000)) : exercise.durationSeconds;
@@ -455,6 +519,9 @@
           sound: '<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>',
           workout: '<path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/>',
           history: '<path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/>',
+          activity: '<path d="M3 12h4l2-6 4 12 2-6h6"/>',
+          water: '<path d="M12 3s6 6.1 6 11a6 6 0 0 1-12 0c0-4.9 6-11 6-11Z"/><path d="M9 15a3 3 0 0 0 3 3"/>',
+          creatine: '<path d="m8 3 13 13-5 5L3 8z"/><path d="m7 7 3-3m1 7 3-3m1 7 3-3"/>',
           check: '<path d="m5 12 4 4L19 6"/>',
           plus: '<path d="M12 5v14M5 12h14"/>'
         };
@@ -479,7 +546,7 @@
         const totalExercises = state.exercises.length;
         const sessionActive = Boolean(state.activeSession && !state.activeSession.completed);
         const cards = exercises.length ? exercises.map(cardMarkup).join('') : `<div class="empty-state"><div class="empty-icon">＋</div><strong>Nada por aqui ainda</strong><p>Adicione um exercício neste modo para começar.</p></div>`;
-        return `<main class="app-shell"><header class="topbar"><div class="brand"><div class="brand-mark"><img src="./icon-192.png" alt=""></div><div><div class="brand-name">GymCount</div><div class="brand-caption">sets, reps & timers</div></div></div><div class="topbar-actions">${soundButtonMarkup()}<button class="icon-button" data-action="add" aria-label="Adicionar exercício">${iconSvg('plus').replace('button-icon','')}</button></div></header>${navigationMarkup()}<section class="page-heading"><div class="eyebrow">${formattedDate(new Date())}</div><h1>Seu treino,<br>seu ritmo.</h1><p class="heading-note">Um passo de cada vez. O progresso fica salvo aqui.</p></section><section class="overview"><div class="overview-top"><div><div class="overview-title">Movimento de hoje</div><div class="overview-count">${repsToday()} <span class="overview-unit">reps</span></div></div><div class="today-pill"><i class="dot"></i> hoje</div></div><div class="overview-bottom"><div class="overview-stat"><strong>${totalExercises}</strong><span>${totalExercises === 1 ? 'exercício salvo' : 'exercícios salvos'}</span></div><div class="overview-stat"><strong>${countTodaySessions()}</strong><span>${countTodaySessions() === 1 ? 'treino completo' : 'treinos completos'}</span></div></div></section>${sessionActive ? `<section style="margin-top:16px">${activeBannerMarkup()}</section>` : ''}<div class="section-head"><h2>Seus exercícios</h2><button class="text-button" data-action="add">＋ Novo</button></div><div class="filter-row" role="group" aria-label="Filtrar exercícios">${[['all','Tudo'],['series','Séries'],['counter','Contador'],['timer','Timer']].map(([key,label])=>`<button class="filter-chip ${currentFilter===key?'active':''}" data-action="filter" data-filter="${key}">${label}</button>`).join('')}</div><section class="exercise-list">${cards}</section><button class="add-card" data-action="add"><span>＋</span>Adicionar exercício</button></main>`;
+        return `<main class="app-shell"><header class="topbar"><div class="brand"><div class="brand-mark"><img src="./icon-192.png" alt=""></div><div><div class="brand-name">GymCount</div><div class="brand-caption">sets, reps & timers</div></div></div><div class="topbar-actions">${soundButtonMarkup()}<button class="icon-button" data-action="add" aria-label="Adicionar exercício">${iconSvg('plus').replace('button-icon','')}</button></div></header>${navigationMarkup()}<section class="page-heading"><div class="eyebrow">${formattedDate(new Date())}</div><h1>Seu treino,<br>seu ritmo.</h1><p class="heading-note">Acompanhe a rotina e o progresso no seu ritmo.</p></section><section class="overview"><div class="overview-top"><div><div class="overview-title">Movimento de hoje</div><div class="overview-count">${repsToday()} <span class="overview-unit">reps</span></div></div><div class="today-pill"><i class="dot"></i> hoje</div></div><div class="overview-bottom"><div class="overview-stat"><strong>${totalExercises}</strong><span>${totalExercises === 1 ? 'exercício salvo' : 'exercícios salvos'}</span></div><div class="overview-stat"><strong>${countTodaySessions()}</strong><span>${countTodaySessions() === 1 ? 'treino completo' : 'treinos completos'}</span></div></div></section>${homeDashboardMarkup()}${scheduledTodayMarkup()}${sessionActive ? `<section style="margin-top:16px">${activeBannerMarkup()}</section>` : ''}<div class="section-head"><h2>Seus exercícios</h2><button class="text-button" data-action="add">＋ Novo</button></div><div class="filter-row" role="group" aria-label="Filtrar exercícios">${[['all','Tudo'],['series','Séries'],['counter','Contador'],['timer','Timer']].map(([key,label])=>`<button class="filter-chip ${currentFilter===key?'active':''}" data-action="filter" data-filter="${key}">${label}</button>`).join('')}</div><section class="exercise-list">${cards}</section><button class="add-card" data-action="add"><span>＋</span>Adicionar exercício</button></main>`;
       }
       function activityPage() {
         const today = todayKey();
@@ -491,7 +558,7 @@
           return `<div class="history-item"><div class="history-icon">${exerciseIcon(exercise.name)}</div><div class="history-copy"><strong>${esc(exercise.name)}</strong><span>${entries.length} ${entries.length === 1 ? 'série registrada' : 'séries registradas'} hoje</span></div><div class="history-value">${total}<span>reps</span></div></div>`;
         }).join('');
         const workoutItems = todayHistory.map(item => `<div class="history-item"><div class="history-icon">${exerciseIcon(item.name)}</div><div class="history-copy"><strong>${esc(item.name)}</strong><span>${new Intl.DateTimeFormat('pt-BR',{hour:'2-digit',minute:'2-digit'}).format(new Date(item.at))} · ${item.type === 'timer' ? 'timer concluído' : `${item.sets} ${item.sets === 1 ? 'série' : 'séries'}`}</span></div><div class="history-value">${item.type === 'timer' ? clockText(item.durationSeconds) : `${item.reps} reps`}<span>concluído</span></div></div>`).join('');
-        const totalLogged = todayHistory.reduce((sum,item)=>sum+Number(item.reps||0),0) + counters.reduce((sum,exercise)=>sum+counterTotal(exercise),0);
+        const totalLogged = todayHistory.reduce((sum,item)=>sum+Number(item.reps||0),0) + counters.reduce((sum,exercise)=>sum+counterTotal(exercise),0) + state.manualLogs.filter(item=>item.date===today && item.unit==='reps').reduce((sum,item)=>sum+Number(item.value||0),0);
         const sessions = todayHistory.length;
         return `<main class="app-shell"><header class="topbar"><div class="brand"><div class="brand-mark"><img src="./icon-192.png" alt=""></div><div><div class="brand-name">GymCount</div><div class="brand-caption">seu progresso</div></div></div>${soundButtonMarkup()}</header>${navigationMarkup()}<section class="page-heading"><div class="eyebrow">${formattedDate(new Date())}</div><h1>Atividade</h1><p class="heading-note">Treinos, hidratação e seus registros.</p></section><section class="history-summary"><div class="summary-tile"><strong>${totalLogged}</strong><span>repetições registradas</span></div><div class="summary-tile"><strong>${sessions}</strong><span>${sessions === 1 ? 'treino concluído' : 'treinos concluídos'}</span></div></section><div class="tracker-stack">${waterTrackerMarkup()}${creatineTrackerMarkup()}${quickLogMarkup()}${analysisMarkup()}<section class="tracker-card"><div class="tracker-kicker">Seus dados</div><h2>Backup e uso offline</h2><p>O app salva automaticamente neste aparelho e funciona offline. Para levar os dados ao celular ou PC, exporte o arquivo e importe-o no outro aparelho. Não há sincronização automática; guarde uma cópia em local seguro.</p><div class="backup-actions"><button class="button" data-action="backup-export">Exportar backup</button><button class="button" data-action="backup-import-open">Importar backup</button></div><input id="backup-file" type="file" accept="application/json,.json" hidden></section></div><div class="section-head"><h2>Contadores de hoje</h2></div><section class="history-list">${counterItems || `<div class="empty-state"><div class="empty-icon">＋</div><strong>Nenhuma série registrada</strong><p>Use o botão de contador nos seus exercícios.</p></div>`}</section><div class="section-head"><h2>Treinos concluídos</h2></div><section class="history-list">${workoutItems || `<div class="empty-state"><div class="empty-icon">◷</div><strong>Seu próximo treino começa aqui</strong><p>Quando concluir um treino ou timer, ele aparece neste histórico.</p></div>`}</section></main>`;
       }
@@ -500,12 +567,18 @@
         if (state.activeSession?.visible) renderSession();
         updateTimerWakeLock();
       }
+      function weekdayFieldsMarkup(exercise) {
+        const weekdays = [['Dom',0],['Seg',1],['Ter',2],['Qua',3],['Qui',4],['Sex',5],['Sáb',6]];
+        const selected = exercise?.daysOfWeek || [];
+        return `<div><span class="field-label">Dias planejados</span><div class="weekday-grid">${weekdays.map(([label,day])=>`<div class="weekday-option"><input type="checkbox" id="schedule-day-${day}" name="daysOfWeek" value="${day}" ${selected.includes(day)?'checked':''}><label for="schedule-day-${day}" title="${label}">${label}</label></div>`).join('')}</div><div class="field-hint">Escolha os dias em que costuma fazer este exercício.</div></div>`;
+      }
       function editorMarkup(exercise = null) {
         const editing = Boolean(exercise);
         const type = exercise?.type || 'series';
-        return `<section class="sheet" role="dialog" aria-modal="true" aria-labelledby="editor-title"><div class="sheet-grab"></div><header class="sheet-header"><div><div class="eyebrow">${editing ? 'Personalizar' : 'Novo movimento'}</div><h2 id="editor-title">${editing ? 'Editar exercício' : 'Adicionar exercício'}</h2><p>Você pode mudar tudo quando quiser.</p></div><button class="icon-button sheet-close" type="button" data-action="close-modal" aria-label="Fechar">${iconSvg('close').replace('button-icon','')}</button></header><form id="exercise-form" class="form-stack" data-id="${editing ? esc(exercise.id) : ''}"><div><label class="field-label" for="exercise-name">Nome do exercício</label><input class="text-input" id="exercise-name" name="name" maxlength="40" required placeholder="Ex.: Barra fixa" value="${esc(exercise?.name || '')}"></div><div><span class="field-label">Como você quer acompanhar?</span><div class="mode-grid"><div class="mode-option"><input type="radio" id="mode-series" name="type" value="series" ${type==='series'?'checked':''}><label for="mode-series"><span>↗</span>Séries</label></div><div class="mode-option"><input type="radio" id="mode-counter" name="type" value="counter" ${type==='counter'?'checked':''}><label for="mode-counter"><span>＋</span>Contador</label></div><div class="mode-option"><input type="radio" id="mode-timer" name="type" value="timer" ${type==='timer'?'checked':''}><label for="mode-timer"><span>◷</span>Timer</label></div></div></div><div id="mode-fields">${modeFields(type, exercise)}</div><div class="form-actions"><button class="button" type="button" data-action="close-modal">Cancelar</button><button class="button primary" type="submit">${editing ? 'Salvar alterações' : 'Adicionar exercício'}</button></div>${editing ? `<button class="button quiet delete-button" type="button" data-action="delete" data-id="${esc(exercise.id)}">Excluir exercício</button>` : ''}</form></section>`;
+        return `<section class="sheet" role="dialog" aria-modal="true" aria-labelledby="editor-title"><div class="sheet-grab"></div><header class="sheet-header"><div><div class="eyebrow">${editing ? 'Personalizar' : 'Novo movimento'}</div><h2 id="editor-title">${editing ? 'Editar exercício' : 'Adicionar exercício'}</h2><p>Você pode mudar tudo quando quiser.</p></div><button class="icon-button sheet-close" type="button" data-action="close-modal" aria-label="Fechar">${iconSvg('close').replace('button-icon','')}</button></header><form id="exercise-form" class="form-stack" data-id="${editing ? esc(exercise.id) : ''}"><div><label class="field-label" for="exercise-name">Nome do exercício</label><input class="text-input" id="exercise-name" name="name" maxlength="40" required placeholder="Ex.: Barra fixa" value="${esc(exercise?.name || '')}"></div>${weekdayFieldsMarkup(exercise)}<div><span class="field-label">Como você quer acompanhar?</span><div class="mode-grid"><div class="mode-option"><input type="radio" id="mode-series" name="type" value="series" ${type==='series'?'checked':''}><label for="mode-series"><span>↗</span>Séries</label></div><div class="mode-option"><input type="radio" id="mode-counter" name="type" value="counter" ${type==='counter'?'checked':''}><label for="mode-counter"><span>＋</span>Contador</label></div><div class="mode-option"><input type="radio" id="mode-timer" name="type" value="timer" ${type==='timer'?'checked':''}><label for="mode-timer"><span>◷</span>Timer</label></div><div class="mode-option"><input type="radio" id="mode-manual" name="type" value="manual" ${type==='manual'?'checked':''}><label for="mode-manual"><span>＋</span>Registro</label></div></div></div><div id="mode-fields">${modeFields(type, exercise)}</div><div class="form-actions"><button class="button" type="button" data-action="close-modal">Cancelar</button><button class="button primary" type="submit">${editing ? 'Salvar alterações' : 'Adicionar exercício'}</button></div>${editing ? `<button class="button quiet delete-button" type="button" data-action="delete" data-id="${esc(exercise.id)}">Excluir exercício</button>` : ''}</form></section>`;
       }
       function modeFields(type, exercise) {
+        if (type === 'manual') return `<div class="analysis-note">Registro livre: sem contador ou timer autom&#225;tico. Voc&#234; anota cada sess&#227;o pela agenda.</div>`;
         if (type === 'counter') return `<div><label class="field-label" for="counter-reps">Quantas reps em cada série?</label><input class="number-input" id="counter-reps" name="repsPerSet" type="number" min="1" max="9999" value="${exercise?.repsPerSet ?? 75}" required><div class="field-hint">O botão rápido registra esse valor por vez. Você pode desfazer se tocar sem querer.</div></div>`;
         if (type === 'timer') return `<div><label class="field-label" for="timer-minutes">Duração do timer</label><div class="field-grid"><div><input class="number-input" id="timer-minutes" name="durationMinutes" aria-label="Minutos" type="number" min="0" max="999" value="${Math.floor((exercise?.durationSeconds ?? 300)/60)}" required><div class="field-hint">minutos</div></div><div><input class="number-input" id="timer-seconds" name="durationRemainder" aria-label="Segundos" type="number" min="0" max="59" value="${(exercise?.durationSeconds ?? 300)%60}" required><div class="field-hint">segundos</div></div></div></div>`;
         return `<div class="field-grid three"><div><label class="field-label" for="series-count">Séries</label><input class="number-input" id="series-count" name="sets" type="number" min="1" max="40" value="${exercise?.sets ?? 5}" required></div><div><label class="field-label" for="series-reps">Reps cada</label><input class="number-input" id="series-reps" name="reps" type="number" min="1" max="9999" value="${exercise?.reps ?? 5}" required></div><div><label class="field-label" for="rest-minutes">Descanso (min)</label><input class="number-input" id="rest-minutes" name="restMinutes" type="number" min="0" max="180" step="0.25" value="${((exercise?.restSeconds ?? 120)/60).toString()}" required></div></div><div class="field-hint">Aceita intervalos de 15 segundos, como 1.5 min. O descanso começa entre as séries.</div>`;
@@ -689,7 +762,7 @@
         const data = new FormData(form);
         const id = form.dataset.id || makeId();
         const type = data.get('type');
-        const exercise = { id, name: String(data.get('name')).trim(), type };
+        const exercise = { id, name: String(data.get('name')).trim(), type, daysOfWeek: data.getAll('daysOfWeek').map(Number) };
         if (type === 'series') Object.assign(exercise, { sets: Number(data.get('sets')), reps: Number(data.get('reps')), restSeconds: Math.round(Number(data.get('restMinutes')) * 60) });
         if (type === 'counter') Object.assign(exercise, { repsPerSet: Number(data.get('repsPerSet')) });
         if (type === 'timer') Object.assign(exercise, { durationSeconds: Number(data.get('durationMinutes')) * 60 + Number(data.get('durationRemainder')) });
@@ -706,17 +779,27 @@
           case 'water-save-goal': {
             const goal = Number(document.getElementById('water-goal-input')?.value);
             if (!Number.isFinite(goal) || goal < 250 || goal > 10000) { toast('Use uma meta entre 250 e 10.000 ml.'); break; }
-            state.settings.waterGoal = goal; save(); render(); toast('Meta pessoal atualizada.'); break;
+            state.settings.waterGoal = goal; state.settings.waterGoalCustom = true; save(); render(); toast('Meta pessoal atualizada.'); break;
           }
-          case 'creatine-add': {
+          case 'creatine-add-range': {
+            const from = document.getElementById('creatine-from')?.value;
+            const to = document.getElementById('creatine-to')?.value;
             const count = Math.max(1, Math.min(20, Math.floor(Number(document.getElementById('creatine-count')?.value) || 1)));
-            const entries = state.creatineLog[todayKey()] ||= [];
-            for (let index=0; index<count; index++) entries.push({ grams: 3, at: Date.now()+index });
-            save(); render(); toast(`${count} registro(s) adicionado(s).`); break;
+            if (!from || !to || from > to || to > todayKey()) { toast('Use um intervalo válido até hoje.'); break; }
+            const first = new Date(`${from}T12:00:00`); const last = new Date(`${to}T12:00:00`);
+            const days = Math.round((last-first)/86400000)+1;
+            if (days > 366) { toast('O intervalo máximo é de 366 dias por vez.'); break; }
+            for (let day=0; day<days; day++) {
+              const date = new Date(first); date.setDate(date.getDate()+day);
+              const entries = state.creatineLog[dateKey(date)] ||= [];
+              for (let index=0; index<count; index++) entries.push({ grams: 3, at: Date.now()+day*100+index });
+            }
+            save(); render(); toast(`${days} dia(s) atualizado(s).`); break;
           }
           case 'creatine-undo': { const entries = state.creatineLog[todayKey()] || []; entries.pop(); save(); render(); break; }
           case 'calendar-prev': creatineCalendarMonth = new Date(creatineCalendarMonth.getFullYear(), creatineCalendarMonth.getMonth()-1, 1); render(); break;
           case 'calendar-next': creatineCalendarMonth = new Date(creatineCalendarMonth.getFullYear(), creatineCalendarMonth.getMonth()+1, 1); render(); break;
+          case 'open-creatine': currentView='activity'; render(); requestAnimationFrame(()=>document.getElementById('creatine-tracker')?.scrollIntoView({behavior:'smooth',block:'start'})); break;
           case 'quick-log-add': {
             const exercise = document.getElementById('quick-exercise');
             const value = Number(document.getElementById('quick-value')?.value);
@@ -724,6 +807,22 @@
             const option = exercise.selectedOptions[0];
             state.manualLogs.push({ id: makeId(), date: todayKey(), at: Date.now(), exercise: exercise.value, value, unit: option.dataset.unit || 'reps' });
             save(); render(); toast('Exercício registrado.'); break;
+          }
+          case 'add-presets': {
+            let added=0;
+            quickExercises.forEach(([presetId,name])=>{
+              const exists=state.exercises.some(exercise=>exercise.id===presetId || exercise.name.toLocaleLowerCase('pt-BR')===name.toLocaleLowerCase('pt-BR'));
+              if (!exists) { state.exercises.push({id:presetId,name,type:'manual',daysOfWeek:[]}); added++; }
+            });
+            save(); render(); toast(added ? `${added} exercícios adicionados. Edite para definir os dias.` : 'Sua lista já tem esses exercícios.'); break;
+          }
+          case 'tool-start': { const exercise=getExercise(id); if (exercise?.type==='counter') addCounter(id); else if (exercise?.type==='manual') action('quick-log-preset',target); else startSession(id); break; }
+          case 'quick-log-preset': {
+            const exercise=getExercise(id); if (!exercise) break;
+            currentView='activity'; render();
+            const select=document.getElementById('quick-exercise');
+            if (select) { select.value=quickExercises.some(([quickId])=>quickId===id)?id:exercise.id; document.getElementById('quick-value')?.focus(); }
+            break;
           }
           case 'backup-export': exportBackup(); break;
           case 'backup-import-open': document.getElementById('backup-file')?.click(); break;

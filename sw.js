@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gymcount-static-v6';
+const CACHE_NAME = 'gymcount-static-v7';
 const APP_FILES = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './favicon.ico', './favicon-32.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', event => {
